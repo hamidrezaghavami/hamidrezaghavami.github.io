@@ -18,7 +18,7 @@ JavaScript, Node.js, TypeScript, Express.js, PostgreSQL, Redis, Prisma ORM, Apac
 - nodejs/node #64341 (Open, In Review): fs: accept all valid utf8 values in fast paths
 
 ## Featured Projects
-- Atish Restaurant (https://pizzaatish.ir): Official production website & offline-ready mobile PWA for Atish Restaurant in Tehran, Iran.
+- Atish Restaurant (https://pizzaatish.ir): Official production website & offline-ready mobile PWA for Atish Restaurant in Tehran, Iran — averaging ~45 daily customer views (300+/week) with 40%+ direct call/order click conversion.
 - CapitalGuard (https://capital-guard-five.vercel.app): Full-stack trading risk and capital-survival analysis platform.
 - ClientFlow (https://clientflow-chi-amber.vercel.app): Freelancer project workspace with shareable scope approvals and AI follow-ups.
 - Veyra AI (https://veyra-ai-lemon.vercel.app): AI-powered invoice review and deterministic audit platform.
