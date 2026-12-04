@@ -315,17 +315,8 @@
       display: block !important;
     }
 
-    html.christmas-mode .xmas-only-flex {
-      display: flex !important;
-    }
-
-    html.christmas-mode.xmas-effects-off #xmas-snow-canvas,
-    html.christmas-mode.xmas-effects-off .xmas-dock-frost {
-      display: none !important;
-    }
-
     /* Crystalline Frosted Corner Dock (Nov 22 – Jan 5 only, matches dark winter glass) */
-    html.christmas-mode:not(.xmas-effects-off) #magic-dock {
+    html.christmas-mode #magic-dock {
       background-color: rgba(16, 17, 20, 0.92) !important;
       border-color: rgba(226, 232, 240, 0.28) !important;
       box-shadow:
@@ -335,12 +326,12 @@
         0 0 18px rgba(186, 230, 253, 0.1) !important;
     }
 
-    html.christmas-mode:not(.xmas-effects-off) #magic-dock .dock-item {
+    html.christmas-mode #magic-dock .dock-item {
       background-color: rgba(12, 13, 16, 0.52) !important;
       border-color: rgba(226, 232, 240, 0.14) !important;
     }
 
-    html.christmas-mode:not(.xmas-effects-off) #magic-dock .dock-item:hover {
+    html.christmas-mode #magic-dock .dock-item:hover {
       background-color: rgba(39, 39, 42, 0.85) !important;
       border-color: rgba(226, 232, 240, 0.28) !important;
     }
@@ -1255,15 +1246,6 @@
         </svg>
       </button>
 
-      <!-- Snowfall Toggle (Shown ONLY during yearly Nov 22 – Jan 5 Winter/Christmas Mode) -->
-      <button id="xmas-toggle" type="button" aria-label="Pause Snowfall" aria-pressed="true" class="xmas-only-flex dock-item shrink-0 items-center justify-center rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sky-400 hover:text-sky-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer">
-        <svg class="w-[50%] h-[50%] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-          <line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/>
-          <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/>
-          <path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
-        </svg>
-      </button>
-
     </nav>
   </div>
 
@@ -1301,15 +1283,12 @@
         }
       }
 
-      // 1b. Soft Realistic Falling Snowflakes + Dock Toggle + prefers-reduced-motion (Nov 22 – Jan 5 only)
+      // 1b. Soft Localized Falling Snowflakes Around the Dock (Nov 22 – Jan 5 only)
       if (window.__IS_CHRISTMAS_MODE__) {
         const snowCanvas = document.getElementById("xmas-snow-canvas");
-        const xmasToggleBtn = document.getElementById("xmas-toggle");
         const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const savedPref = localStorage.getItem("xmasEffects");
-        let snowEnabled = savedPref ? savedPref === "on" : !prefersReducedMotion;
 
-        if (snowCanvas) {
+        if (snowCanvas && !prefersReducedMotion) {
           const sCtx = snowCanvas.getContext("2d");
           const sprite = document.createElement("canvas");
           sprite.width = 16;
@@ -1323,7 +1302,6 @@
           spCtx.fillRect(0, 0, 16, 16);
 
           let sw = 0, sh = 0;
-          let snowRafId = null;
           let lastSnowFrame = 0;
           const isMobile = window.innerWidth < 640;
           const flakeCount = isMobile ? 24 : 36;
@@ -1354,11 +1332,7 @@
           window.addEventListener("resize", resizeSnow);
 
           const drawSnow = (now) => {
-            if (!snowEnabled) {
-              snowRafId = null;
-              return;
-            }
-            snowRafId = requestAnimationFrame(drawSnow);
+            requestAnimationFrame(drawSnow);
             if (document.hidden) return;
             if (isMobile && now - lastSnowFrame < 30) return;
             lastSnowFrame = now;
@@ -1379,43 +1353,9 @@
             sCtx.globalAlpha = 1;
           };
 
-          const syncSnowState = (immediate) => {
-            htmlEl.classList.toggle("xmas-effects-off", !snowEnabled);
-            if (xmasToggleBtn) {
-              xmasToggleBtn.setAttribute("aria-pressed", snowEnabled ? "true" : "false");
-              xmasToggleBtn.setAttribute("aria-label", snowEnabled ? "Pause Snowfall" : "Enable Snowfall");
-              xmasToggleBtn.classList.toggle("text-sky-400", snowEnabled);
-              xmasToggleBtn.classList.toggle("text-zinc-500", !snowEnabled);
-              xmasToggleBtn.classList.toggle("opacity-60", !snowEnabled);
-            }
-            if (snowEnabled) {
-              if (!snowRafId) {
-                if (immediate) {
-                  snowRafId = requestAnimationFrame(drawSnow);
-                } else {
-                  setTimeout(() => {
-                    if (snowEnabled && !snowRafId) snowRafId = requestAnimationFrame(drawSnow);
-                  }, 260);
-                }
-              }
-            } else {
-              if (snowRafId) {
-                cancelAnimationFrame(snowRafId);
-                snowRafId = null;
-              }
-              sCtx.clearRect(0, 0, sw, sh);
-            }
-          };
-
-          syncSnowState(false);
-
-          if (xmasToggleBtn) {
-            xmasToggleBtn.addEventListener("click", () => {
-              snowEnabled = !snowEnabled;
-              localStorage.setItem("xmasEffects", snowEnabled ? "on" : "off");
-              syncSnowState(true);
-            });
-          }
+          setTimeout(() => {
+            requestAnimationFrame(drawSnow);
+          }, 260);
         }
       }
 
