@@ -315,25 +315,26 @@
       display: block !important;
     }
 
-    /* Crystalline Frosted Corner Dock (Nov 22 – Jan 5 only, matches dark winter glass) */
+    /* Subtle Edge-Frozen Black Glass Dock (Nov 22 – Jan 5 only) */
     html.christmas-mode #magic-dock {
-      background-color: rgba(16, 17, 20, 0.92) !important;
-      border-color: rgba(226, 232, 240, 0.28) !important;
+      background-color: rgba(9, 9, 11, 0.94) !important;
+      border-color: rgba(203, 213, 225, 0.28) !important;
       box-shadow:
-        inset 0 1px 0 rgba(248, 250, 252, 0.26),
-        inset 0 -1px 0 rgba(186, 230, 253, 0.12),
-        0 10px 30px rgba(0, 0, 0, 0.55),
-        0 0 18px rgba(186, 230, 253, 0.1) !important;
+        inset 0 1px 0 rgba(224, 242, 254, 0.28),
+        inset 0 -1px 0 rgba(186, 230, 253, 0.1),
+        inset 0 0 6px rgba(186, 230, 253, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(186, 230, 253, 0.07) !important;
     }
 
     html.christmas-mode #magic-dock .dock-item {
-      background-color: rgba(12, 13, 16, 0.52) !important;
-      border-color: rgba(226, 232, 240, 0.14) !important;
+      background-color: rgba(9, 9, 11, 0.82) !important;
+      border-color: rgba(203, 213, 225, 0.14) !important;
     }
 
     html.christmas-mode #magic-dock .dock-item:hover {
-      background-color: rgba(39, 39, 42, 0.85) !important;
-      border-color: rgba(226, 232, 240, 0.28) !important;
+      background-color: rgba(24, 24, 27, 0.92) !important;
+      border-color: rgba(224, 242, 254, 0.3) !important;
     }
 
     /* Localized snowfall aura strictly around the floating bottom dock */
@@ -1125,63 +1126,23 @@
     <!-- WINTER ONLY: Localized Falling Snow Aura around the Dock -->
     <canvas id="xmas-snow-canvas" class="xmas-only pointer-events-none" aria-hidden="true"></canvas>
     <nav id="magic-dock" class="pointer-events-auto relative z-10 flex items-end justify-center overflow-visible gap-2 p-2 h-14 w-fit mx-auto rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md shadow-[0_0_10px_3px_rgba(23,23,23,0.05)] dark:shadow-[0_0_10px_3px_rgba(229,229,229,0.05)] rtl:flex-row-reverse">
-      <!-- WINTER ONLY: Crystalline Ice Frost Overlay on Dock Corners (sits inside pill behind icons) -->
-      <div class="xmas-only xmas-dock-frost pointer-events-none absolute inset-0 rounded-full overflow-hidden z-0" aria-hidden="true">
-        <svg class="w-full h-full" viewBox="0 0 360 56" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- WINTER ONLY: Delicate Fallen Snow Ridge Resting on Top Edge of Dock (z-[1] so hovered icons pop cleanly in front) -->
+      <div class="xmas-only pointer-events-none absolute -top-[5px] left-6 right-6 h-[6px] z-[1]" aria-hidden="true">
+        <svg class="w-full h-full block" viewBox="0 0 220 8" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="frostRight" cx="97%" cy="35%" r="38%">
-              <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.44"/>
-              <stop offset="45%" stop-color="#cbd5e1" stop-opacity="0.16"/>
-              <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="frostLeft" cx="3%" cy="72%" r="30%">
-              <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.36"/>
-              <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/>
-            </radialGradient>
+            <linearGradient id="dockSnowRidge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/>
+              <stop offset="65%" stop-color="#dbeafe" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.45"/>
+            </linearGradient>
           </defs>
-
-          <!-- Soft Frost Corner Mist -->
-          <rect width="360" height="56" fill="url(#frostRight)"/>
-          <rect width="360" height="56" fill="url(#frostLeft)"/>
-
-          <!-- Right Corner Crystalline Ice Veins -->
-          <g stroke="#e2e8f0" stroke-linecap="round">
-            <path d="M358 10 L334 26 M352 4 L322 18 M344 2 L331 15 M328 2 L318 14 M358 24 L336 39 M356 42 L338 54 M346 18 L356 32 M335 12 L342 28" stroke-width="0.7" stroke-opacity="0.44"/>
-            <path d="M312 1 L304 11 M320 4 L311 19 M340 28 L325 46 M350 34 L344 52" stroke-width="0.5" stroke-opacity="0.28"/>
-          </g>
-
-          <!-- Left Corner Crystalline Ice Veins -->
-          <g stroke="#e2e8f0" stroke-linecap="round">
-            <path d="M2 44 L26 29 M6 52 L32 40 M14 54 L26 42 M2 30 L18 46 M10 38 L22 52" stroke-width="0.65" stroke-opacity="0.38"/>
-            <path d="M24 54 L36 45 M4 22 L14 34" stroke-width="0.5" stroke-opacity="0.24"/>
-          </g>
-
-          <!-- Fine Frost Crystal Sparkle Dust (Right & Left Corners) -->
-          <g fill="#f8fafc">
-            <circle cx="348" cy="12" r="0.9" fill-opacity="0.75"/>
-            <circle cx="341" cy="8" r="0.7" fill-opacity="0.6"/>
-            <circle cx="353" cy="21" r="0.8" fill-opacity="0.65"/>
-            <circle cx="332" cy="16" r="0.7" fill-opacity="0.5"/>
-            <circle cx="345" cy="29" r="0.85" fill-opacity="0.55"/>
-            <circle cx="323" cy="10" r="0.65" fill-opacity="0.45"/>
-            <circle cx="337" cy="40" r="0.75" fill-opacity="0.5"/>
-            <circle cx="350" cy="44" r="0.9" fill-opacity="0.65"/>
-            <circle cx="315" cy="22" r="0.6" fill-opacity="0.35"/>
-            <circle cx="328" cy="34" r="0.65" fill-opacity="0.4"/>
-            <circle cx="305" cy="14" r="0.55" fill-opacity="0.3"/>
-            <circle cx="342" cy="49" r="0.7" fill-opacity="0.55"/>
-            <circle cx="319" cy="46" r="0.6" fill-opacity="0.35"/>
-            <circle cx="10" cy="44" r="0.85" fill-opacity="0.7"/>
-            <circle cx="18" cy="49" r="0.75" fill-opacity="0.6"/>
-            <circle cx="6" cy="35" r="0.7" fill-opacity="0.55"/>
-            <circle cx="24" cy="42" r="0.65" fill-opacity="0.45"/>
-            <circle cx="14" cy="33" r="0.6" fill-opacity="0.4"/>
-            <circle cx="30" cy="50" r="0.65" fill-opacity="0.4"/>
-            <circle cx="21" cy="37" r="0.55" fill-opacity="0.35"/>
-            <circle cx="8" cy="26" r="0.55" fill-opacity="0.3"/>
-          </g>
+          <path d="M0 8 C3 6.2, 6 4.4, 11 4.6 C15 4.8, 17 3.2, 22 3.5 C27 3.8, 29 5.5, 34 5.2 C39 4.9, 43 2.8, 48 3.2 C53 3.6, 56 5.2, 61 4.8 C66 4.4, 70 3.0, 75 3.4 C80 3.8, 83 5.4, 88 5.0 C93 4.6, 97 2.6, 103 3.1 C108 3.5, 111 5.0, 116 4.8 C121 4.6, 125 2.9, 131 3.3 C136 3.7, 139 5.3, 145 4.9 C150 4.5, 154 2.7, 160 3.2 C165 3.7, 169 5.2, 174 4.8 C179 4.4, 183 3.0, 189 3.4 C194 3.8, 198 5.2, 203 4.8 C208 4.4, 212 4.6, 215 5.6 C217.5 6.4, 219 7.2, 220 8 Z" fill="url(#dockSnowRidge)"/>
         </svg>
+      </div>
+
+      <!-- WINTER ONLY: Procedural Natural Window-Frost Canvas on Dock Corners (sits inside pill behind icons) -->
+      <div class="xmas-only xmas-dock-frost pointer-events-none absolute inset-0 rounded-full overflow-hidden z-0" aria-hidden="true">
+        <canvas id="xmas-dock-frost-canvas" class="w-full h-full block"></canvas>
       </div>
       
       <!-- Home -->
@@ -1283,8 +1244,141 @@
         }
       }
 
-      // 1b. Soft Localized Falling Snowflakes Around the Dock (Nov 22 – Jan 5 only)
+      // 1b. Natural Procedural Window Frost on Dock + Soft Localized Snowfall (Nov 22 – Jan 5 only)
       if (window.__IS_CHRISTMAS_MODE__) {
+        const frostCanvas = document.getElementById("xmas-dock-frost-canvas");
+        if (frostCanvas) {
+          const renderDockFrost = () => {
+            const rect = frostCanvas.getBoundingClientRect();
+            const w = Math.max(Math.round(rect.width), 240);
+            const h = Math.max(Math.round(rect.height), 46);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            frostCanvas.width = Math.round(w * dpr);
+            frostCanvas.height = Math.round(h * dpr);
+            const ctx = frostCanvas.getContext("2d");
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+
+            // Deterministic PRNG for balanced, natural frost crystals
+            let seed = 42197;
+            const rand = () => {
+              seed = (seed * 1664525 + 1013904223) >>> 0;
+              return seed / 4294967296;
+            };
+
+            // 1. Tight frosted rim mist ONLY at the very outer curved corners (keeps dock interior deep black)
+            const mistSpots = [
+              { x: w, y: h * 0.35, r: h * 0.68, c0: "rgba(224, 242, 254, 0.22)", c1: "rgba(186, 230, 253, 0.06)" },
+              { x: w, y: h * 0.75, r: h * 0.55, c0: "rgba(186, 230, 253, 0.16)", c1: "rgba(147, 197, 253, 0.04)" },
+              { x: 0, y: h * 0.65, r: h * 0.65, c0: "rgba(224, 242, 254, 0.20)", c1: "rgba(186, 230, 253, 0.05)" },
+              { x: 0, y: h * 0.28, r: h * 0.50, c0: "rgba(186, 230, 253, 0.14)", c1: "rgba(147, 197, 253, 0.03)" }
+            ];
+            for (const m of mistSpots) {
+              const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+              g.addColorStop(0, m.c0);
+              g.addColorStop(0.45, m.c1);
+              g.addColorStop(1, "rgba(186, 230, 253, 0)");
+              ctx.fillStyle = g;
+              ctx.fillRect(0, 0, w, h);
+            }
+
+            // 2. Short, delicate dendritic ice crystals hugging ONLY the curved outer rim
+            const drawFrostFern = (x, y, angle, len, depth, alpha) => {
+              if (depth <= 0 || len < 1.8) return;
+              const steps = 3;
+              const segLen = len / steps;
+              let cx = x, cy = y, curAngle = angle;
+
+              for (let s = 0; s < steps; s++) {
+                curAngle += (rand() - 0.5) * 0.14;
+                const nx = cx + Math.cos(curAngle) * segLen;
+                const ny = cy + Math.sin(curAngle) * segLen;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(nx, ny);
+                ctx.strokeStyle = depth >= 3
+                  ? `rgba(240, 249, 255, ${(alpha * 0.68).toFixed(3)})`
+                  : `rgba(186, 230, 253, ${(alpha * 0.52).toFixed(3)})`;
+                ctx.lineWidth = Math.max(0.24, depth * 0.2);
+                ctx.lineCap = "round";
+                ctx.stroke();
+
+                if (s > 0 || depth > 2) {
+                  const spread = 0.85 + rand() * 0.28;
+                  const childLen = len * (0.40 + rand() * 0.16) * (1 - s * 0.2);
+                  if (rand() < 0.8) drawFrostFern(nx, ny, curAngle + spread, childLen, depth - 1, alpha * 0.72);
+                  if (rand() < 0.8) drawFrostFern(nx, ny, curAngle - spread, childLen, depth - 1, alpha * 0.72);
+                }
+                cx = nx;
+                cy = ny;
+              }
+            };
+
+            // Short frost crystals on right curved rim
+            const rightSeeds = [
+              [w - 1, h * 0.18, Math.PI * 0.82, 15, 3, 0.44],
+              [w - 1, h * 0.42, Math.PI * 0.96, 16, 3, 0.48],
+              [w - 1, h * 0.68, Math.PI * 1.12, 14, 3, 0.42],
+              [w - 6, h * 0.88, Math.PI * 1.26, 12, 2, 0.36],
+              [w - 16, 1, Math.PI * 0.66, 11, 2, 0.30]
+            ];
+            for (const [sx, sy, a, l, d, al] of rightSeeds) drawFrostFern(sx, sy, a, l, d, al);
+
+            // Short frost crystals on left curved rim
+            const leftSeeds = [
+              [1, h * 0.80, -Math.PI * 0.18, 15, 3, 0.44],
+              [1, h * 0.54, -Math.PI * 0.04, 15, 3, 0.46],
+              [1, h * 0.28, Math.PI * 0.12, 13, 2, 0.36],
+              [14, h - 1, -Math.PI * 0.34, 11, 2, 0.30]
+            ];
+            for (const [sx, sy, a, l, d, al] of leftSeeds) drawFrostFern(sx, sy, a, l, d, al);
+
+            // 3. Tight micro-crystalline rime crust right along the outer left/right edges
+            const drawFrostGrain = (side, count, reach) => {
+              for (let i = 0; i < count; i++) {
+                const t = Math.pow(rand(), 3.0);
+                const x = side === "right" ? w - t * reach : t * reach;
+                const y = rand() * h;
+                const fade = Math.max(0, 1 - t * 1.1);
+                const r = 0.28 + rand() * 0.62 * (0.4 + fade * 0.6);
+                const alpha = (0.10 + rand() * 0.48) * fade;
+                ctx.fillStyle = rand() > 0.35
+                  ? `rgba(240, 249, 255, ${alpha.toFixed(3)})`
+                  : `rgba(186, 230, 253, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            };
+            drawFrostGrain("right", 220, 40);
+            drawFrostGrain("left", 180, 34);
+
+            // 4. Tiny specular frost glints right near the curved rim
+            const drawGlint = (x, y, size, alpha) => {
+              ctx.save();
+              ctx.strokeStyle = `rgba(248, 250, 252, ${alpha})`;
+              ctx.lineWidth = 0.5;
+              ctx.beginPath();
+              ctx.moveTo(x - size, y); ctx.lineTo(x + size, y);
+              ctx.moveTo(x, y - size); ctx.lineTo(x, y + size);
+              ctx.stroke();
+              ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.15)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, 0.6, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            };
+            drawGlint(w - 7, h * 0.24, 2.4, 0.62);
+            drawGlint(w - 9, h * 0.74, 2.1, 0.52);
+            drawGlint(8, h * 0.76, 2.3, 0.58);
+            drawGlint(7, h * 0.34, 1.9, 0.45);
+          };
+
+          renderDockFrost();
+          window.addEventListener("resize", renderDockFrost);
+        }
+
         const snowCanvas = document.getElementById("xmas-snow-canvas");
         const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
