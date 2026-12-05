@@ -424,6 +424,74 @@
     </div>
   </section>
 
+  <!-- LATEST UPDATES SECTION -->
+  <section id="updates" class="mt-14 space-y-5">
+    <div class="flex items-center justify-between gap-2">
+      <h2 data-i18n="updates_title" class="text-xl font-bold tracking-tight text-foreground">Latest Updates</h2>
+      <span class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        <span class="relative flex size-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
+        </span>
+        <span data-i18n="updates_status">Building</span>
+      </span>
+    </div>
+
+    <div class="relative border-s border-border ps-5 ms-1.5 space-y-5">
+      <!-- Update 1 -->
+      <div class="relative group">
+        <span class="absolute -start-[25px] top-1.5 size-2.5 rounded-full bg-background border-2 border-emerald-500"></span>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-1">
+          <span data-i18n="upd1_date" class="font-medium tabular-nums">Dec 4, 2026</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="upd1_tag" class="px-2 py-0.5 rounded-full bg-card border border-border text-[11px] font-medium text-foreground/80">Client Work</span>
+        </div>
+        <p data-i18n="upd1_body" class="text-sm text-muted-foreground leading-relaxed">
+          Hardened the <a href="https://pizzaatish.ir" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Atish Restaurant</a> Service Worker with automatic cached fallback on CDN 504/5xx errors, and shipped bidirectional scroll-spy category navigation.
+        </p>
+      </div>
+
+      <!-- Update 2 -->
+      <div class="relative group">
+        <span class="absolute -start-[25px] top-1.5 size-2.5 rounded-full bg-background border border-muted-foreground/50 group-hover:border-foreground transition-colors"></span>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-1">
+          <span data-i18n="upd2_date" class="font-medium tabular-nums">Dec 1, 2026</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="upd2_tag" class="px-2 py-0.5 rounded-full bg-card border border-border text-[11px] font-medium text-foreground/80">Client Work</span>
+        </div>
+        <p data-i18n="upd2_body" class="text-sm text-muted-foreground leading-relaxed">
+          Shipped a mobile <strong class="font-medium text-foreground">Staff POS</strong> for <a href="https://github.com/hamidrezaghavami/atish-digital-menu" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Atish</a> with 1-tap voucher verification, write-only receipt uploads, and an owner accounting ledger with 4-sheet Excel export — while the menu averages ~45 daily views (300+/week).
+        </p>
+      </div>
+
+      <!-- Update 3 -->
+      <div class="relative group">
+        <span class="absolute -start-[25px] top-1.5 size-2.5 rounded-full bg-background border border-muted-foreground/50 group-hover:border-foreground transition-colors"></span>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-1">
+          <span data-i18n="upd3_date" class="font-medium tabular-nums">Nov 27, 2026</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="upd3_tag" class="px-2 py-0.5 rounded-full bg-card border border-border text-[11px] font-medium text-foreground/80">Side Project</span>
+        </div>
+        <p data-i18n="upd3_body" class="text-sm text-muted-foreground leading-relaxed">
+          Built <a href="https://github.com/hamidrezaghavami/degen-sentinel" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Degen Sentinel</a>, an autonomous Node.js CLI paper-trading bot polling Reddit with Gemini AI structured sentiment analysis and Alpaca Paper Trading.
+        </p>
+      </div>
+
+      <!-- Update 4 -->
+      <div class="relative group">
+        <span class="absolute -start-[25px] top-1.5 size-2.5 rounded-full bg-background border border-muted-foreground/50 group-hover:border-foreground transition-colors"></span>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-1">
+          <span data-i18n="upd4_date" class="font-medium tabular-nums">Nov 26, 2026</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="upd4_tag" class="px-2 py-0.5 rounded-full bg-card border border-border text-[11px] font-medium text-foreground/80">Performance</span>
+        </div>
+        <p data-i18n="upd4_body" class="text-sm text-muted-foreground leading-relaxed">
+          Optimized <strong class="font-medium text-foreground">Atish Restaurant</strong> for constrained regional networks: self-hosted WOFF2 fonts, 320px thumbnails, on-demand Service Worker caching, and <code class="text-xs font-mono text-foreground/90">llms.txt</code> + IndexNow SEO.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- EDUCATION SECTION -->
   <section id="education" class="mt-14 space-y-4">
     <h2 data-i18n="edu_title" class="text-xl font-bold tracking-tight text-foreground">Education</h2>
@@ -1477,6 +1545,20 @@
           hero_greeting: "Hi, I'm HamidReza",
           hero_sub: "Backend engineer who thinks like a founder. I build fast Node.js systems, reliable databases, and clean APIs that hold up under real load.",
           about_title: "About",
+          updates_title: "Latest Updates",
+          updates_status: "Building",
+          upd1_date: "Dec 4, 2026",
+          upd1_tag: "Client Work",
+          upd1_body: 'Hardened the <a href="https://pizzaatish.ir" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Atish Restaurant</a> Service Worker with automatic cached fallback on CDN 504/5xx errors, and shipped bidirectional scroll-spy category navigation.',
+          upd2_date: "Dec 1, 2026",
+          upd2_tag: "Client Work",
+          upd2_body: 'Shipped a mobile <strong class="font-medium text-foreground">Staff POS</strong> for <a href="https://github.com/hamidrezaghavami/atish-digital-menu" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Atish</a> with 1-tap voucher verification, write-only receipt uploads, and an owner accounting ledger with 4-sheet Excel export — while the menu averages ~45 daily views (300+/week).',
+          upd3_date: "Nov 27, 2026",
+          upd3_tag: "Side Project",
+          upd3_body: 'Built <a href="https://github.com/hamidrezaghavami/degen-sentinel" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Degen Sentinel</a>, an autonomous Node.js CLI paper-trading bot polling Reddit with Gemini AI structured sentiment analysis and Alpaca Paper Trading.',
+          upd4_date: "Nov 26, 2026",
+          upd4_tag: "Performance",
+          upd4_body: 'Optimized <strong class="font-medium text-foreground">Atish Restaurant</strong> for constrained regional networks: self-hosted WOFF2 fonts, 320px thumbnails, on-demand Service Worker caching, and <code class="text-xs font-mono text-foreground/90">llms.txt</code> + IndexNow SEO.',
           about_p1: "I like building software that actually solves business problems, not just code that looks good on paper. Most of my work is helping startups and teams fix stubborn bugs, speed up slow backends, and design systems that stay dependable as they grow.",
           about_p2: 'Outside of client work, I contribute bug fixes to <a href="https://github.com/nodejs/node/pulls?q=author%3Ahamidrezaghavami" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Node.js core</a> and ship my own fintech and AI tools. My goal is simple: write clean code, keep things reliable, and help the team move faster.',
           edu_title: "Education",
@@ -1573,6 +1655,20 @@
           hero_greeting: "Selam, ben HamidReza",
           hero_sub: "Kurucu bakış açısına sahip bir Backend Mühendisiyim. Gerçek yük altında sağlam çalışan hızlı Node.js sistemleri, güvenilir veritabanları ve temiz API'ler geliştiriyorum.",
           about_title: "Hakkımda",
+          updates_title: "Son Güncellemeler",
+          updates_status: "Geliştiriliyor",
+          upd1_date: "4 Ara 2026",
+          upd1_tag: "Müşteri İşi",
+          upd1_body: '<a href="https://pizzaatish.ir" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Atish Restaurant</a> Service Worker yapısını CDN 504/5xx hatalarında otomatik önbellek geri dönüşüyle güçlendirdim ve çift yönlü scroll-spy kategori menüsü ekledim.',
+          upd2_date: "1 Ara 2026",
+          upd2_tag: "Müşteri İşi",
+          upd2_body: '<a href="https://github.com/hamidrezaghavami/atish-digital-menu" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Atish</a> için tek dokunuşla kupon doğrulama, fiş yükleme ve 4 sayfalı Excel çıktılı muhasebe defterine sahip mobil <strong class="font-medium text-foreground">Personel POS</strong> yayınladım (menü günlük ~45 / haftalık 300+ görüntülenme ortalamasında).',
+          upd3_date: "27 Kas 2026",
+          upd3_tag: "Yan Proje",
+          upd3_body: 'Gemini AI yapısal duygu analizi ve Alpaca Paper Trading ile Reddit verilerini tarayan otonom Node.js CLI botu <a href="https://github.com/hamidrezaghavami/degen-sentinel" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Degen Sentinel</a>\'i geliştirdim.',
+          upd4_date: "26 Kas 2026",
+          upd4_tag: "Performans",
+          upd4_body: '<strong class="font-medium text-foreground">Atish Restaurant</strong>\'ı yavaş bölgesel ağlar için optimize ettim: yerel WOFF2 fontlar, 320px görseller, isteğe bağlı Service Worker önbellekleme ve <code class="text-xs font-mono text-foreground/90">llms.txt</code> + IndexNow SEO.',
           about_p1: "Sadece kâğıt üzerinde iyi duran kodlar yerine iş dünyasındaki gerçek sorunları çözen yazılımlar geliştirmeyi seviyorum. Çoğunlukla girişimlere ve ekiplere inatçı hataları çözmelerinde, yavaşlayan backend sistemlerini hızlandırmalarında ve büyüdükçe sorunsuz çalışan altyapılar kurmalarında yardımcı oluyorum.",
           about_p2: 'Müşteri projelerinin dışında <a href="https://github.com/nodejs/node/pulls?q=author%3Ahamidrezaghavami" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Node.js</a> çekirdeğine hata düzeltmeleriyle katkı sağlıyor, kendi finans ve yapay zekâ araçlarımı geliştiriyorum. Amacım net: temiz kod yazmak, sistemleri sağlam tutmak ve ekibin daha hızlı ilerlemesini sağlamak.',
           edu_title: "Eğitim",
@@ -1669,6 +1765,20 @@
           hero_greeting: "سلام، من حمیدرضا هستم",
           hero_sub: "مهندس بک‌اند با نگاه محصولی. سیستم‌های سریع با Node.js، دیتابیس‌های مطمئن و APIهای تمیزی می‌سازم که زیر فشار واقعی بدون دردسر کار کنند.",
           about_title: "درباره من",
+          updates_title: "آخرین به‌روزرسانی‌ها",
+          updates_status: "در حال ساخت",
+          upd1_date: "۱۳ آذر ۱۴۰۵",
+          upd1_tag: "پروژه مشتری",
+          upd1_body: 'سرویس ورکر <a href="https://pizzaatish.ir" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">رستوران آتیش</a> را با بازگشت خودکار به نسخه کش‌شده در خطاهای 504/5xx مقاوم‌سازی کردم و ناوبری اسکرول هوشمند دوطرفه دسته‌بندی‌ها را اضافه کردم.',
+          upd2_date: "۱۰ آذر ۱۴۰۵",
+          upd2_tag: "پروژه مشتری",
+          upd2_body: 'پنل موبایل <strong class="font-medium text-foreground">صندوق آتیش</strong> را برای <a href="https://github.com/hamidrezaghavami/atish-digital-menu" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">آتیش</a> با بررسی تک‌لمسی کد تخفیف، آپلود فیش و دفتر حسابداری با خروجی اکسل ۴ شیته منتشر کردم (با میانگین ~۴۵ بازدید روزانه و ۳۰۰+ در هفته).',
+          upd3_date: "۶ آذر ۱۴۰۵",
+          upd3_tag: "پروژه جانبی",
+          upd3_body: 'ربات CLI خودکار <a href="https://github.com/hamidrezaghavami/degen-sentinel" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Degen Sentinel</a> را با Node.js، تحلیل احساسات ساختاریافته Gemini AI و معاملات آزمایشی Alpaca ساختم.',
+          upd4_date: "۵ آذر ۱۴۰۵",
+          upd4_tag: "بهینه‌سازی",
+          upd4_body: 'بهینه‌سازی سرعت <strong class="font-medium text-foreground">رستوران آتیش</strong> برای شبکه‌های با محدودیت سرعت: میزبانی داخلی فونت‌های WOFF2، تصاویر سبک ۳۲۰ پیکسلی، کش هوشمند Service Worker و سئوی <code class="text-xs font-mono text-foreground/90">llms.txt</code> و IndexNow.',
           about_p1: "دوست دارم نرم‌افزاری بسازم که واقعاً مشکلی از کسب‌وکار حل کند، نه صرفاً کدی که فقط روی کاغذ قشنگ باشد. بخش اصلی کارم کمک به استارتاپ‌ها و تیم‌ها برای برطرف کردن باگ‌های سخت، افزایش سرعت بک‌اندهای کند و طراحی سیستم‌هایی است که با رشد پروژه همچنان پایدار بمانند.",
           about_p2: 'در کنار پروژه‌های کاری، در رفع باگ‌های <a href="https://github.com/nodejs/node/pulls?q=author%3Ahamidrezaghavami" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Node.js</a> مشارکت می‌کنم و ابزارهای مالی و هوش مصنوعی خودم را می‌سازم. هدفم ساده است: کد تمیز، سیستم قابل اعتماد و کمک به حرکت سریع‌تر تیم.',
           edu_title: "تحصیلات",
@@ -1765,6 +1875,20 @@
           hero_greeting: "مرحباً، أنا حميد رضا",
           hero_sub: "مهندس برمجيات خلفية بعقلية مؤسس. أبني أنظمة Node.js سريعة وقواعد بيانات موثوقة وواجهات API نظيفة تصمد تحت الضغط الحقيقي.",
           about_title: "نبذة عني",
+          updates_title: "أحدث التحديثات",
+          updates_status: "قيد التطوير",
+          upd1_date: "24 جمادى الآخرة 1448 هـ",
+          upd1_tag: "عمل لعميل",
+          upd1_body: 'عزّزت Service Worker لموقع <a href="https://pizzaatish.ir" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">مطعم آتيش</a> بالعودة التلقائية للنسخة المخزنة عند أخطاء 504/5xx، وأضفت تنقلاً ثنائي الاتجاه لفئات القائمة.',
+          upd2_date: "21 جمادى الآخرة 1448 هـ",
+          upd2_tag: "عمل لعميل",
+          upd2_body: 'أطلقت نظام <strong class="font-medium text-foreground">نقطة بيع عبر الجوال</strong> لمطعم <a href="https://github.com/hamidrezaghavami/atish-digital-menu" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">آتيش</a> مع التحقق من القسائم بلمسة واحدة ورفع الإيصالات ودفتر محاسبة مع تصدير Excel من 4 أوراق (بمتوسط ~45 مشاهدة يومياً / 300+ أسبوعياً).',
+          upd3_date: "17 جمادى الآخرة 1448 هـ",
+          upd3_tag: "مشروع جانبي",
+          upd3_body: 'طوّرت <a href="https://github.com/hamidrezaghavami/degen-sentinel" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Degen Sentinel</a>، بوت تداول تجريبي تلقائي بـ Node.js يحلل Reddit باستخدام Gemini AI و Alpaca Paper Trading.',
+          upd4_date: "16 جمادى الآخرة 1448 هـ",
+          upd4_tag: "الأداء",
+          upd4_body: 'حسّنت سرعة <strong class="font-medium text-foreground">مطعم آتيش</strong> للشبكات البطيئة: استضافة محلية لخطوط WOFF2، صور مصغرة 320px، تخزين مؤقت ذكي، ودعم <code class="text-xs font-mono text-foreground/90">llms.txt</code> و IndexNow.',
           about_p1: "أحب بناء برمجيات تحل مشاكل حقيقية للأعمال، وليس مجرد كود يبدو جيداً على الورق. يتركز معظم عملي على مساعدة الشركات الناشئة والفرق التقنية في إصلاح الأخطاء الصعبة، وتسريع الأنظمة البطيئة، وتصميم بنية خلفية تبقى مستقرة مع نمو المشروع.",
           about_p2: 'إلى جانب مشاريع العملاء، أساهم في إصلاح أخطاء نواة <a href="https://github.com/nodejs/node/pulls?q=author%3Ahamidrezaghavami" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors">Node.js</a> وأبني أدواتي الخاصة في مجال التقنية المالية والذكاء الاصطناعي. هدفي بسيط: كود نظيف، وأنظمة يعتمد عليها، ومساعدة الفريق على التحرك بسرعة أكبر.',
           edu_title: "التعليم",
@@ -1853,6 +1977,8 @@
         htmlEl.setAttribute("dir", "ltr");
         
         const textDirection = lang === "fa" || lang === "ar" ? "rtl" : "ltr";
+        const updatesSection = document.getElementById("updates");
+        if (updatesSection) updatesSection.setAttribute("dir", textDirection);
         const dict = translations[lang] || translations["en"];
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
