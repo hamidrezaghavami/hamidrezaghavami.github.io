@@ -1967,9 +1967,33 @@
 
       const langBtn = document.getElementById("lang-menu-btn");
       const langMenu = document.getElementById("lang-menu");
-      let currentLang = localStorage.getItem("lang") || "en";
+      const VALID_LANGS = new Set(["en", "tr", "fa", "ar"]);
+      const ARAB_COUNTRIES = new Set([
+        "AE", "BH", "DJ", "DZ", "EG", "IQ", "JO", "KM", "KW", "LB", "LY",
+        "MA", "MR", "OM", "PS", "QA", "SA", "SD", "SO", "SY", "TN", "YE"
+      ]);
+      const countryToLang = (code) => {
+        if (!code) return "en";
+        const c = String(code).toUpperCase();
+        if (c === "TR") return "tr";
+        if (c === "IR") return "fa";
+        if (ARAB_COUNTRIES.has(c)) return "ar";
+        return "en";
+      };
+
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      const savedLang = localStorage.getItem("lang");
+      const sessionGeoLang = sessionStorage.getItem("geoLang");
+      let currentLang = (urlLang && VALID_LANGS.has(urlLang))
+        ? urlLang
+        : (savedLang && VALID_LANGS.has(savedLang))
+          ? savedLang
+          : (sessionGeoLang && VALID_LANGS.has(sessionGeoLang))
+            ? sessionGeoLang
+            : "en";
 
       const applyLanguage = (lang) => {
+        currentLang = lang;
         // Set Language Attribute
         htmlEl.setAttribute("lang", lang);
         
@@ -1992,6 +2016,37 @@
 
       // Initial Apply on Page Load
       applyLanguage(currentLang);
+
+      // Auto-detect visitor country by IP on first visit (TR -> tr, IR -> fa, Arab countries -> ar, rest -> en)
+      // Respects manual language choices saved in localStorage and ?lang= URL overrides.
+      if (!urlLang && !savedLang && !sessionGeoLang) {
+        (async () => {
+          const fetchCountry = async (url) => {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 2500);
+            try {
+              const res = await fetch(url, { signal: ctrl.signal });
+              if (!res.ok) return null;
+              const data = await res.json();
+              return data && data.country ? data.country : null;
+            } catch {
+              return null;
+            } finally {
+              clearTimeout(timer);
+            }
+          };
+
+          const country = (await fetchCountry("https://api.country.is/"))
+            || (await fetchCountry("https://get.geojs.io/v1/ip/country.json"));
+          if (!country || localStorage.getItem("lang")) return;
+
+          const detected = countryToLang(country);
+          sessionStorage.setItem("geoLang", detected);
+          if (detected !== currentLang) {
+            applyLanguage(detected);
+          }
+        })();
+      }
 
       // Copy Email One-Click Button (Hero)
       document.querySelectorAll(".copy-email-btn").forEach((btn) => {
